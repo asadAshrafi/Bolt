@@ -1,0 +1,24 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="docker-compose.yml" />
+  </Folder>
+  <Folder Name="/src/" />
+  <Folder Name="/src/BuildingBlocks/" />
+  <Folder Name="/src/Gateway/">
+    <Project Path="src/Gateway/Bolt.ApiGateway/Bolt.ApiGateway.csproj" Id="8f5b73d0-54a4-4ee0-8091-0d6db626d2d2" />
+  </Folder>
+  <Folder Name="/src/Services/" />
+  <Folder Name="/src/Services/Bolt.CatalogService/">
+    <Project Path="src/Services/Bolt.CatalogService/Bolt.Catalog.API/Bolt.Catalog.API.csproj" Id="9818b620-015e-4c81-960b-1e0aad738518" />
+    <Project Path="src/Services/Bolt.CatalogService/Bolt.Catalog.Application/Bolt.Catalog.Application.csproj" Id="c1ca0929-6110-4dcf-a76f-c71a7c1115fd" />
+    <Project Path="src/Services/Bolt.CatalogService/Bolt.Catalog.Domain/Bolt.Catalog.Domain.csproj" Id="82b31ea8-79a2-4780-8530-5d29f4374e51" />
+    <Project Path="src/Services/Bolt.CatalogService/Bolt.Catalog.Infrastructure/Bolt.Catalog.Infrastructure.csproj" Id="8a3e768c-96ef-47bb-8b82-2ffa61b959af" />
+  </Folder>
+  <Folder Name="/src/Services/Bolt.IdentityService/">
+    <Project Path="src/Services/Bolt.IdentityService/Bolt.Identity.API/Bolt.Identity.API.csproj" Id="7ffb8eca-b392-459c-947b-463191eb381e" />
+    <Project Path="src/Services/Bolt.IdentityService/Bolt.Identity.Application/Bolt.Identity.Application.csproj" Id="cc434e41-0e88-4a61-8656-30a78e88e0fd" />
+    <Project Path="src/Services/Bolt.IdentityService/Bolt.Identity.Domain/Bolt.Identity.Domain.csproj" Id="b0690577-8296-47ff-998a-08c508819cc9" />
+    <Project Path="src/Services/Bolt.IdentityService/Bolt.Identity.Infrastructure/Bolt.Identity.Infrastructure.csproj" Id="787b0ee5-ec3a-4606-b1c6-24041bb0e7aa" />
+  </Folder>
+  <Folder Name="/src/Services/Bolt.OrderService/" />
+</Solution>
