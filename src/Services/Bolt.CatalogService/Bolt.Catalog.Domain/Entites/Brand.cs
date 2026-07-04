@@ -10,6 +10,8 @@ namespace Bolt.Catalog.Domain.Entites
 
         public string Name { get; private set; }
 
+        public List<Product> Products { get; private set; } = new();
+
         public Brand(string name)
         {
             Id = Guid.NewGuid();

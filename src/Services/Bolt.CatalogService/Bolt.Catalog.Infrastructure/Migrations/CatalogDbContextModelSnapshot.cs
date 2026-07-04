@@ -43,13 +43,62 @@ namespace Bolt.Catalog.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<Guid?>("ParentCategoryId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Slug")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
 
                     b.HasKey("Id");
 
+                    b.HasIndex("ParentCategoryId");
+
+                    b.HasIndex("Slug")
+                        .IsUnique();
+
                     b.ToTable("Categories");
+                });
+
+            modelBuilder.Entity("Bolt.Catalog.Domain.Entites.CategorySpecification", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("CategoryId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("DisplayOrder")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsFilterable")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid>("SpecificationId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CategoryId")
+                        .HasDatabaseName("IX_CategorySpecifications_CategoryId");
+
+                    b.HasIndex("SpecificationId");
+
+                    b.HasIndex("CategoryId", "SpecificationId")
+                        .IsUnique()
+                        .HasDatabaseName("IX_CategorySpecifications_CategoryId_SpecificationId");
+
+                    b.ToTable("CategorySpecifications");
                 });
 
             modelBuilder.Entity("Bolt.Catalog.Domain.Entites.Product", b =>
@@ -64,9 +113,15 @@ namespace Bolt.Catalog.Infrastructure.Migrations
                     b.Property<Guid>("CategoryId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("Description")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -77,6 +132,10 @@ namespace Bolt.Catalog.Infrastructure.Migrations
                         .HasColumnType("decimal(18,2)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("BrandId");
+
+                    b.HasIndex("CategoryId");
 
                     b.ToTable("Products");
                 });
@@ -101,6 +160,8 @@ namespace Bolt.Catalog.Infrastructure.Migrations
 
                     b.HasIndex("ProductId");
 
+                    b.HasIndex("SpecificationId");
+
                     b.ToTable("ProductSpecifications");
                 });
 
@@ -119,18 +180,97 @@ namespace Bolt.Catalog.Infrastructure.Migrations
                     b.ToTable("Specifications");
                 });
 
+            modelBuilder.Entity("Bolt.Catalog.Domain.Entites.Category", b =>
+                {
+                    b.HasOne("Bolt.Catalog.Domain.Entites.Category", "ParentCategory")
+                        .WithMany("SubCategories")
+                        .HasForeignKey("ParentCategoryId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("ParentCategory");
+                });
+
+            modelBuilder.Entity("Bolt.Catalog.Domain.Entites.CategorySpecification", b =>
+                {
+                    b.HasOne("Bolt.Catalog.Domain.Entites.Category", "Category")
+                        .WithMany("CategorySpecifications")
+                        .HasForeignKey("CategoryId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Bolt.Catalog.Domain.Entites.Specification", "Specification")
+                        .WithMany("CategorySpecifications")
+                        .HasForeignKey("SpecificationId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Category");
+
+                    b.Navigation("Specification");
+                });
+
+            modelBuilder.Entity("Bolt.Catalog.Domain.Entites.Product", b =>
+                {
+                    b.HasOne("Bolt.Catalog.Domain.Entites.Brand", "Brand")
+                        .WithMany("Products")
+                        .HasForeignKey("BrandId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Bolt.Catalog.Domain.Entites.Category", "Category")
+                        .WithMany("Products")
+                        .HasForeignKey("CategoryId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Brand");
+
+                    b.Navigation("Category");
+                });
+
             modelBuilder.Entity("Bolt.Catalog.Domain.Entites.ProductSpecification", b =>
                 {
-                    b.HasOne("Bolt.Catalog.Domain.Entites.Product", null)
+                    b.HasOne("Bolt.Catalog.Domain.Entites.Product", "Product")
                         .WithMany("Specifications")
                         .HasForeignKey("ProductId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.HasOne("Bolt.Catalog.Domain.Entites.Specification", "Specification")
+                        .WithMany("ProductSpecifications")
+                        .HasForeignKey("SpecificationId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Product");
+
+                    b.Navigation("Specification");
+                });
+
+            modelBuilder.Entity("Bolt.Catalog.Domain.Entites.Brand", b =>
+                {
+                    b.Navigation("Products");
+                });
+
+            modelBuilder.Entity("Bolt.Catalog.Domain.Entites.Category", b =>
+                {
+                    b.Navigation("CategorySpecifications");
+
+                    b.Navigation("Products");
+
+                    b.Navigation("SubCategories");
                 });
 
             modelBuilder.Entity("Bolt.Catalog.Domain.Entites.Product", b =>
                 {
                     b.Navigation("Specifications");
+                });
+
+            modelBuilder.Entity("Bolt.Catalog.Domain.Entites.Specification", b =>
+                {
+                    b.Navigation("CategorySpecifications");
+
+                    b.Navigation("ProductSpecifications");
                 });
 #pragma warning restore 612, 618
         }

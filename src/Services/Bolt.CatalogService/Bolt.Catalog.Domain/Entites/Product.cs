@@ -15,9 +15,22 @@ namespace Bolt.Catalog.Domain.Entites
         public decimal Price { get; private set; }
 
         public Guid CategoryId { get; private set; }
+        public Category Category { get; set; }
 
         public Guid BrandId { get; private set; }
+        public Brand Brand { get; set; }
+        public bool IsDeleted { get; private set; } = false;
+        public DateTime CreatedAt { get; private set; } = DateTime.UtcNow;
 
+        public void Delete()
+        {
+            IsDeleted = true;
+        }
+
+        public void Restore()
+        {
+            IsDeleted = false;
+        }
         public List<ProductSpecification> Specifications { get; private set; } = new();
 
         public Product(string name, string description, decimal price, Guid categoryId, Guid brandId)

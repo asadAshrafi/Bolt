@@ -1,4 +1,5 @@
 ﻿using Bolt.Catalog.API.Common;
+using Bolt.Catalog.Application.Common;
 using System.Text.Json;
 
 namespace Bolt.Catalog.API.Middleware
@@ -28,10 +29,10 @@ namespace Bolt.Catalog.API.Middleware
                     var response = new ApiResponse<object>
                     {
                         Success = false,
-                        Message = "Validation failed",
+                        Message = ErrorCodes.ValidationError.Message,
                         Errors = new List<string> { "Duplicate JSON keys are not allowed" },
                         StatusCode = StatusCodes.Status400BadRequest,
-                        ErrorCode = ErrorCodes.ValidationError,
+                        ErrorCode = ErrorCodes.ValidationError.Code,
                         TraceId = context.TraceIdentifier
                     };
 

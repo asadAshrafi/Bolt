@@ -19,6 +19,9 @@ services:
     container_name: bolt.catalog
     ports:
       - "6002:8080"
+    environment:
+      - ASPNETCORE_URLS=http://+:8080
+      - ConnectionStrings__CatalogDb=Server=sqlserver,1433;Database=BoltCatalogDb;User Id=sa;Password=YourStrong@Password123;TrustServerCertificate=True;
     depends_on:
       - sqlserver
     networks:
@@ -31,6 +34,8 @@ services:
     container_name: bolt.gateway
     ports:
       - "5000:8080"
+    environment:
+      - ASPNETCORE_URLS=http://+:8080
     depends_on:
       - catalog
     networks:

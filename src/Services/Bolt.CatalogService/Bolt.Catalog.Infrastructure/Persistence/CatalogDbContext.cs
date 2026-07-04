@@ -21,13 +21,27 @@ namespace Bolt.Catalog.Infrastructure.Persistence
 
         public DbSet<Specification> Specifications => Set<Specification>();
 
+        public DbSet<CategorySpecification> CategorySpecifications => Set<CategorySpecification>();
+
         public DbSet<ProductSpecification> ProductSpecifications => Set<ProductSpecification>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            modelBuilder.Entity<CategorySpecification>(entity =>
+            {
+                entity.Property(e => e.IsFilterable).IsRequired();
+                entity.Property(e => e.DisplayOrder).IsRequired();
+
+                entity.HasIndex(e => e.CategoryId).HasDatabaseName("IX_CategorySpecifications_CategoryId");
+                entity.HasIndex(e => new { e.CategoryId, e.SpecificationId }).IsUnique()
+                      .HasDatabaseName("IX_CategorySpecifications_CategoryId_SpecificationId");
+            });
+
             modelBuilder.Entity<Product>()
                 .Property(p => p.Price)
                 .HasPrecision(18, 2);
+
+            modelBuilder.ApplyConfigurationsFromAssembly(typeof(CatalogDbContext).Assembly);
         }
     }
 }

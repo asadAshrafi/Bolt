@@ -1,30 +1,45 @@
-# See https://aka.ms/customizecontainer to learn how to customize your debug container and how Visual Studio uses this Dockerfile to build your images for faster debugging.
-
-# This stage is used when running from VS in fast mode (Default for Debug configuration)
+# Runtime image
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS base
-USER $APP_UID
 WORKDIR /app
 EXPOSE 8080
 EXPOSE 8081
 
-
-# This stage is used to build the service project
+# Build image
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+
 ARG BUILD_CONFIGURATION=Release
+
 WORKDIR /src
-COPY ["src/Services/Bolt.CatalogService/Bolt.Catalog.API/Bolt.Catalog.API.csproj", "src/Services/Bolt.CatalogService/Bolt.Catalog.API/"]
-RUN dotnet restore "./src/Services/Bolt.CatalogService/Bolt.Catalog.API/Bolt.Catalog.API.csproj"
+
+# Copy all project files (for restore)
+COPY ["Bolt.Catalog.API/Bolt.Catalog.API.csproj", "Bolt.Catalog.API/"]
+COPY ["Bolt.Catalog.Application/Bolt.Catalog.Application.csproj", "Bolt.Catalog.Application/"]
+COPY ["Bolt.Catalog.Domain/Bolt.Catalog.Domain.csproj", "Bolt.Catalog.Domain/"]
+COPY ["Bolt.Catalog.Infrastructure/Bolt.Catalog.Infrastructure.csproj", "Bolt.Catalog.Infrastructure/"]
+
+# Restore API project (it will restore dependencies too)
+RUN dotnet restore "Bolt.Catalog.API/Bolt.Catalog.API.csproj"
+
+# Copy full source code
 COPY . .
-WORKDIR "/src/src/Services/Bolt.CatalogService/Bolt.Catalog.API"
-RUN dotnet build "./Bolt.Catalog.API.csproj" -c $BUILD_CONFIGURATION -o /app/build
 
-# This stage is used to publish the service project to be copied to the final stage
+# Build
+WORKDIR /src/Bolt.Catalog.API
+RUN dotnet build "Bolt.Catalog.API.csproj" -c $BUILD_CONFIGURATION -o /app/build
+
+# Publish
 FROM build AS publish
-ARG BUILD_CONFIGURATION=Release
-RUN dotnet publish "./Bolt.Catalog.API.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
 
-# This stage is used in production or when running from VS in regular mode (Default when not using the Debug configuration)
+ARG BUILD_CONFIGURATION=Release
+
+WORKDIR /src/Bolt.Catalog.API
+RUN dotnet publish "Bolt.Catalog.API.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
+
+# Final runtime image
 FROM base AS final
+
 WORKDIR /app
+
 COPY --from=publish /app/publish .
+
 ENTRYPOINT ["dotnet", "Bolt.Catalog.API.dll"]

@@ -43,12 +43,12 @@ namespace Bolt.Identity.API.Middleware
             var errors = ex.Errors.Select(e => e.ErrorMessage).ToList();
 
             var response = ApiResponse<object>.FailureResponse(
-                "Validation failed",
+                ErrorCodes.ValidationError.Message,
                 errors,
                 (int)HttpStatusCode.BadRequest
             );
 
-            response.ErrorCode = ErrorCodes.ValidationError;
+            response.ErrorCode = ErrorCodes.ValidationError.Code;
             response.TraceId = context.TraceIdentifier;
 
             _logger.LogWarning(ex,
@@ -87,12 +87,12 @@ namespace Bolt.Identity.API.Middleware
         private async Task HandleException(HttpContext context, Exception ex)
         {
             var response = ApiResponse<object>.FailureResponse(
-                "An unexpected error occurred",
+                ErrorCodes.InternalServerError.Message,
                 new List<string> { ex.Message },
                 (int)HttpStatusCode.InternalServerError
             );
 
-            response.ErrorCode = ErrorCodes.InternalServerError;
+            response.ErrorCode = ErrorCodes.InternalServerError.Code;
             response.TraceId = context.TraceIdentifier;
 
             _logger.LogError(ex,
