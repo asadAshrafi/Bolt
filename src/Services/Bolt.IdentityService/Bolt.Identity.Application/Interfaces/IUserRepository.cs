@@ -4,8 +4,8 @@ namespace Bolt.Identity.Application.Interfaces
 {
     public interface IUserRepository
     {
-        Task<User?> GetByEmailAsync(string email);
-        Task<bool> ExistsAsync(string email);
+        Task<User?> GetByEmailAsync(string normalizedEmail);
+        Task<User?> GetByIdAsync(Guid userId);
         Task AddAsync(User user);
     }
 }

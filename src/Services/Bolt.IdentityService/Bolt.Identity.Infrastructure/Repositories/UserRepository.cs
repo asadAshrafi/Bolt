@@ -7,23 +7,20 @@ namespace Bolt.Identity.Infrastructure.Repositories
 {
     public class UserRepository : IUserRepository
     {
-        private readonly IdentityDbContext _db;
+        private readonly IdentityDbContext _dbContext;
 
-        public UserRepository(IdentityDbContext db)
+        public UserRepository(IdentityDbContext dbContext)
         {
-            _db = db;
+            _dbContext = dbContext;
         }
 
-        public async Task<User?> GetByEmailAsync(string email)
-            => await _db.Users.FirstOrDefaultAsync(x => x.Email == email);
+        public Task<User?> GetByEmailAsync(string normalizedEmail) =>
+            _dbContext.Users.FirstOrDefaultAsync(u => u.Email == normalizedEmail);
 
-        public async Task<bool> ExistsAsync(string email)
-            => await _db.Users.AnyAsync(x => x.Email == email);
+        public Task<User?> GetByIdAsync(Guid userId) =>
+            _dbContext.Users.FirstOrDefaultAsync(u => u.Id == userId);
 
-        public async Task AddAsync(User user)
-        {
-            _db.Users.Add(user);
-            await _db.SaveChangesAsync();
-        }
+        public async Task AddAsync(User user) =>
+            await _dbContext.Users.AddAsync(user);
     }
 }

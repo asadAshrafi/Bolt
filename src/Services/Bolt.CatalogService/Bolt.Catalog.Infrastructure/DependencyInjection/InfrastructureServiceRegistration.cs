@@ -3,7 +3,7 @@ using Bolt.Catalog.Application.Services;
 using Bolt.Catalog.Application.Validators;
 using Bolt.Catalog.Infrastructure.Persistence;
 using Bolt.Catalog.Infrastructure.Repositories;
-using FluentValidation;
+using FluentValidation; 
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;

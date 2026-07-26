@@ -32,7 +32,7 @@ namespace Bolt.Identity.API.Middleware
                         Message = "Validation failed",
                         Errors = new List<string> { "Duplicate JSON keys are not allowed" },
                         StatusCode = StatusCodes.Status400BadRequest,
-                        ErrorCode = ErrorCodes.ValidationError,
+                        ErrorCode = ErrorCodes.ValidationError.Code,
                         TraceId = context.TraceIdentifier
                     };
 

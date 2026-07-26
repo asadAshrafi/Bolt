@@ -1,4 +1,6 @@
-﻿namespace Bolt.Catalog.Application.Common
+﻿using System.Net;
+
+namespace Bolt.Catalog.Application.Common
 {
     public class ApiException : Exception
     {
@@ -6,12 +8,13 @@
         public string ErrorCode { get; }
         public List<string>? Errors { get; }
 
-        public ApiException(string message, int statusCode, string errorCode, List<string>? errors = null)
-            : base(message)
+        public ApiException(Error error, int statusCode = (int)HttpStatusCode.UnprocessableEntity, List<string>? errors = null)
+            : base(error.Message)
         {
             StatusCode = statusCode;
-            ErrorCode = errorCode;
+            ErrorCode = error.Code;
             Errors = errors;
         }
     }
 }
+

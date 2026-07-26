@@ -8,11 +8,11 @@ namespace Bolt.Identity.Application.Common
         public string ErrorCode { get; }
         public List<string>? Errors { get; }
 
-        public ApiException(string message, string errorCode, int statusCode = (int)HttpStatusCode.UnprocessableEntity, List<string>? errors = null)
-            : base(message)
+        public ApiException(Error error, int statusCode = (int)HttpStatusCode.UnprocessableEntity, List<string>? errors = null)
+            : base(error.Message)
         {
             StatusCode = statusCode;
-            ErrorCode = errorCode;
+            ErrorCode = error.Code;
             Errors = errors;
         }
     }

@@ -88,10 +88,7 @@ builder.Services.AddCors(options =>
     });
 });
 #region 🔥 DI
-
-builder.Services.AddApplicationServices();
 builder.Services.AddInfrastructureServices(builder.Configuration);
-builder.Services.AddJwtAuthentication(builder.Configuration);
 #endregion
 
 var app = builder.Build();

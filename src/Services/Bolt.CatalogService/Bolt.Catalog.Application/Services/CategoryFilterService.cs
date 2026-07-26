@@ -2,6 +2,7 @@
 using Bolt.Catalog.Application.DTOs;
 using Bolt.Catalog.Application.Interfaces;
 using Bolt.Catalog.Domain.Entites;
+using System.Net;
 
 namespace Bolt.Catalog.Application.Services
 {
@@ -24,10 +25,7 @@ namespace Bolt.Catalog.Application.Services
 
             if (category is null)
             {
-                throw new ApiException(
-                    "Category not found",
-                    statusCode: 404,
-                    errorCode: "CATEGORY_NOT_FOUND");
+                throw new ApiException(ErrorCodes.CategoryNotFound, (int)HttpStatusCode.NotFound);
             }
 
             // Resolve which category Ids' products we're actually filtering on:

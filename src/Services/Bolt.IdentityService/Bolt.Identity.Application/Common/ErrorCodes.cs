@@ -1,32 +1,54 @@
 ﻿namespace Bolt.Identity.Application.Common
 {
+    public record Error(string Code, string Message);
+
     public static class ErrorCodes
     {
         // General
-        public const string InternalServerError = "INTERNAL_SERVER_ERROR";
-        public const string ValidationError = "VALIDATION_ERROR";
+        public static readonly Error InternalServerError = new(
+            "INTERNAL_SERVER_ERROR", "An unexpected error occurred on the server.");
+        public static readonly Error ValidationError = new(
+            "VALIDATION_ERROR", "One or more validation errors occurred.");
 
-        // 🔐 Authentication
-        public const string InvalidCredentials = "INVALID_CREDENTIALS";
-        public const string Unauthorized = "UNAUTHORIZED";
-        public const string TokenExpired = "TOKEN_EXPIRED";
-        public const string InvalidToken = "INVALID_TOKEN";
+        // Product
+        public static readonly Error ProductNotFound = new(
+            "PRODUCT_NOT_FOUND", "The requested product was not found.");
+        public static readonly Error ProductAlreadyExists = new(
+            "PRODUCT_ALREADY_EXISTS", "A product with the same details already exists.");
 
-        // 👤 User
-        public const string UserAlreadyExists = "USER_ALREADY_EXISTS";
-        public const string UserNotFound = "USER_NOT_FOUND";
+        // Category
+        public static readonly Error CategoryNotFound = new(
+            "CATEGORY_NOT_FOUND", "The requested category was not found.");
 
-        // 🔑 Password
-        public const string InvalidPassword = "INVALID_PASSWORD";
-        public const string WeakPassword = "WEAK_PASSWORD";
+        // Auth
+        public static readonly Error Unauthorized = new(
+            "UNAUTHORIZED", "You are not authorized to access this resource.");
 
-        // 📧 Email
-        public const string InvalidEmail = "INVALID_EMAIL";
-        public const string EmailNotVerified = "EMAIL_NOT_VERIFIED";
 
-        // 🧾 Validation
-        public const string InvalidRequest = "INVALID_REQUEST";
-        public const string InvalidJson = "INVALID_JSON";
+        // --- Registration ---
+        public static readonly Error EmailAlreadyExists = new(
+            "EMAIL_ALREADY_EXISTS", "An account with this email already exists.");
 
+        // --- Email verification ---
+        public static readonly Error InvalidOrExpiredVerificationLink = new(
+            "INVALID_VERIFICATION_LINK", "Invalid or expired verification link.");
+
+        // --- Login ---
+        public static readonly Error InvalidCredentials = new(
+            "INVALID_CREDENTIALS", "Invalid email or password.");
+
+        public static readonly Error AccountLockedOut = new(
+            "ACCOUNT_LOCKED_OUT", "Account temporarily locked. Try again later.");
+
+        public static readonly Error EmailNotVerified = new(
+            "EMAIL_NOT_VERIFIED", "Please verify your email before logging in.");
+
+        // --- Refresh token ---
+        public static readonly Error InvalidRefreshToken = new(
+            "INVALID_REFRESH_TOKEN", "Invalid refresh token.");
+
+        public static readonly Error RefreshTokenReuseDetected = new(
+            "REFRESH_TOKEN_REUSE_DETECTED",
+            "Refresh token invalid. All sessions have been revoked for security.");
     }
 }

@@ -1,6 +1,7 @@
 ﻿using Bolt.Catalog.Application.Common;
 using Bolt.Catalog.Application.DTOs;
 using Bolt.Catalog.Application.Interfaces;
+using System.Net;
 
 namespace Bolt.Catalog.Application.Services
 {
@@ -23,10 +24,7 @@ namespace Bolt.Catalog.Application.Services
             var category = await _categoryRepository.GetBySlugAsync(filters.CategorySlug);
 
             if (category is null)
-                throw new ApiException(
-                    "Category not found",
-                    statusCode: 404,
-                    errorCode: "CATEGORY_NOT_FOUND");
+                throw new ApiException(ErrorCodes.CategoryNotFound, (int)HttpStatusCode.NotFound);
 
             // 2. Expand to effective category IDs:
             //    - parent with children → all subcategory IDs
